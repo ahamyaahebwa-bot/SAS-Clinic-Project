@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Appointment | SAS Clinic</title>
+  <meta name="description" content="Request an outpatient, specialist, or diagnostic appointment at SAS Clinic Bombo Rd. or Lweza.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/appointment.css">
+</head>
+<body>
+
+  <!-- 1. NAVIGATION -->
+  <header class="top">
+    <nav class="nav frost" aria-label="Main">
+      <a href="index.html" class="brand"><img src="images/sas logo 1.webp" alt="SAS Clinic"></a>
+      <ul class="links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="announcements.html">Announcements</a></li>
+        <li><a href="contacts.html">Contacts</a></li>
+      </ul>
+    </nav>
+    <button class="menu-btn frost" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="overlay" id="overlay"></div>
+    <aside class="sidebar frost" id="menuPanel" aria-label="Menu">
+      <div class="sidebar-head">
+        <img src="images/sas logo 1.webp" alt="SAS Clinic">
+        <button class="close-btn" id="menuClose" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="sidebar-links" aria-label="More pages">
+        <a href="appointment.html" class="active">Book appointment</a>
+        <a href="announcements.html">Announcements</a>
+        <a href="contacts.html">Contacts</a>
+      </nav>
+    </aside>
+  </header>
+
+  <main>
+    <!-- 2. HERO -->
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <p class="crumbs"><a href="index.html">Home</a> / Appointment</p>
+        <h1>Book an Appointment</h1>
+        <p class="lead">Choose your branch, department and a preferred date. Our team will call you to confirm.</p>
+      </div>
+    </section>
+
+    <!-- 3. FORM + HOW IT WORKS -->
+    <section class="wrap">
+      <div class="appt-layout">
+
+        <div class="appt-card">
+          <!-- The request form -->
+          <form id="appointmentForm">
+            <h2>Patient booking request</h2>
+            <p class="appt-sub">Fill in the details below. Our team will call you to confirm your appointment.</p>
+
+            <fieldset class="group">
+              <legend>Your details</legend>
+              <div class="field">
+                <label for="apptName">Full name</label>
+                <input id="apptName" type="text" autocomplete="name" minlength="2" maxlength="100" required>
+              </div>
+              <div class="grid2">
+                <div class="field">
+                  <label for="apptEmail">Email address</label>
+                  <input id="apptEmail" type="email" autocomplete="email" maxlength="254" required>
+                </div>
+                <div class="field">
+                  <label for="apptPhone">Phone number</label>
+                  <input id="apptPhone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+ ]{7,20}" maxlength="20" title="Digits only, for example 0700 000 000" required>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="group">
+              <legend>Your visit</legend>
+              <div class="branch-opts" role="radiogroup" aria-label="Branch">
+                <label class="branch-opt"><input type="radio" name="branch" value="Bombo Rd." checked><span class="opt-body"><strong>Bombo Rd.</strong></span></label>
+                <label class="branch-opt"><input type="radio" name="branch" value="Lweza"><span class="opt-body"><strong>Lweza</strong></span></label>
+              </div>
+              <div class="grid2">
+                <div class="field">
+                  <label for="apptDept">Department</label>
+                  <select id="apptDept" required>
+                    <option value="" disabled selected>Choose a department</option>
+                    <optgroup label="Departments">
+                      <option value="General Medicine">General Medicine</option>
+                      <option value="Outpatient Clinic">Outpatient Clinic</option>
+                      <option value="Laboratory & Imaging">Laboratory &amp; Imaging</option>
+                      <option value="Maternity & Pediatrics">Maternity &amp; Pediatrics</option>
+                    </optgroup>
+                    <optgroup label="Specialist clinics">
+                      <option value="Cardiology">Cardiology</option>
+                      <option value="Orthopedics">Orthopedics</option>
+                      <option value="ENT Specialist">ENT Specialist</option>
+                      <option value="OBGYN Specialist">OBGYN Specialist</option>
+                      <option value="Urologist Specialist">Urologist Specialist</option>
+                      <option value="HIV Specialist">HIV Specialist</option>
+                      <option value="Dialysis and Nephrology">Dialysis and Nephrology</option>
+                      <option value="General Surgeon">General Surgeon</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="apptType">Visit type</label>
+                  <select id="apptType" required>
+                    <option value="First time">First time</option>
+                    <option value="Follow-up">Follow-up</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="apptDate">Preferred date</label>
+                  <input id="apptDate" type="date" required>
+                </div>
+                <div class="field">
+                  <label for="apptReason">Reason for appointment</label>
+                  <select id="apptReason" required>
+                    <option value="" disabled selected>Choose a reason</option>
+                    <option value="Routine checkup">Routine checkup</option>
+                    <option value="New symptom consultation">New symptom consultation</option>
+                    <option value="Follow-up">Follow-up</option>
+                    <option value="Vaccination/Immunization">Vaccination/Immunization</option>
+                    <option value="Lab test">Lab test</option>
+                    <option value="Physical exam">Physical exam</option>
+                    <option value="Medical certificate">Medical certificate</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="appt-error" id="appointmentError" role="alert" hidden></div>
+
+            <p class="appt-consent">We use your details only to arrange your appointment. Please do not type medical details into this form.</p>
+            <button type="submit" class="appt-submit">Send appointment request</button>
+          </form>
+
+          <!-- Shown after a successful request -->
+          <div class="appt-done" id="appointmentDone" role="status" hidden>
+            <span class="done-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <h2>Request received</h2>
+            <p id="doneText"></p>
+            <div class="done-chips" id="doneChips"></div>
+            <button type="button" class="appt-again" id="bookAnother">Make another request</button>
+          </div>
+        </div>
+
+        <aside class="appt-side">
+          <div class="side-card">
+            <h3>How it works</h3>
+            <ol class="steps">
+              <li><span>1</span><div><strong>Send your request</strong><p>Tell us the branch, the department and the day you prefer.</p></div></li>
+              <li><span>2</span><div><strong>We call you</strong><p>A member of our team phones you to confirm the details.</p></div></li>
+              <li><span>3</span><div><strong>You are booked</strong><p>Once we have spoken, your appointment is confirmed.</p></div></li>
+            </ol>
+          </div>
+          <div class="side-card emergency">
+            <h3>Is it an emergency?</h3>
+            <p>Please do not use this form. Press the red Emergency button to call us straight away.</p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- 4. FOOTER -->
+  <footer class="foot">
+    <div class="wrap">
+      <img src="images/sas logo 1.webp" alt="SAS Clinic" class="foot-logo">
+      <p>Exceptional people, exceptional care.</p>
+      <p class="small">&copy; <span id="year"></span> SAS Clinic. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 5. EMERGENCY BUTTON -->
+  <a href="tel:+256000000000" class="sos" aria-label="Call emergency line">Emergency</a>
+
+  <!-- 6. MOBILE BOTTOM BAR -->
+  <nav class="bottom frost" aria-label="Mobile">
+    <a href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="services.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
+      <span>Services</span>
+    </a>
+    <a href="departments.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>Departments</span>
+    </a>
+    <a href="announcements.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+      <span>News</span>
+    </a>
+    <a href="appointment.html" class="active">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span>Book</span>
+    </a>
+  </nav>
+
+  <script src="js/main.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/appointment.js"></script>
+</body>
+</html>

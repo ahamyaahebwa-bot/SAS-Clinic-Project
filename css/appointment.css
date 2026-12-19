@@ -1,0 +1,70 @@
+/* Appointment page. Loaded after style.css, so it can use its colours (--green etc.) */
+[hidden] { display: none !important; }
+
+/* ---------- Hero ---------- */
+.page-hero { min-height: 300px; display: flex; align-items: flex-end; padding: 130px 7% 44px; color: #fff;
+  background: linear-gradient(rgba(0, 45, 25, .82), rgba(0, 60, 35, .7)), url("../images/hospital 5.jpg") center / cover; }
+.page-hero-inner { width: min(1100px, 100%); margin: 0 auto; animation: heroContentIn .85s ease both; }
+.crumbs { margin-bottom: 10px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.crumbs a:hover { text-decoration: underline; }
+.page-hero h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 800; }
+.page-hero .lead { margin-top: 10px; max-width: 540px; font-size: 1.02rem; color: rgba(255, 255, 255, .88); }
+
+/* ---------- Layout ---------- */
+.appt-layout { display: grid; grid-template-columns: 1.45fr 1fr; gap: 28px; align-items: start; }
+.appt-card, .side-card { padding: 28px; border-radius: var(--radius); background: #fff; box-shadow: 0 10px 30px rgba(0, 60, 35, .08); }
+.wrap .appt-card h2 { font-size: 1.5rem; color: var(--green-dark); }
+.appt-sub { margin-top: 6px; color: var(--muted); }
+
+/* ---------- Form ---------- */
+.group { margin-top: 26px; padding: 0; border: 0; display: grid; gap: 16px; min-width: 0; }
+.group legend { margin-bottom: 14px; padding: 0; font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--green); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label { font-size: .86rem; font-weight: 700; color: var(--muted); }
+.field input, .field select { width: 100%; padding: 13px 14px; border: 1px solid #cfe3d7; border-radius: 14px; background: #fff; font: inherit; color: var(--ink); }
+.field input:focus, .field select:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(0, 107, 59, .18); }
+
+/* Branch choice: two tappable cards */
+.branch-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.branch-opt { position: relative; cursor: pointer; }
+.branch-opt input { position: absolute; opacity: 0; }
+.opt-body { display: block; padding: 14px 16px; border: 2px solid #cfe3d7; border-radius: 16px; text-align: center; color: var(--ink); transition: border-color .2s, background .2s; }
+.branch-opt:hover .opt-body { border-color: var(--green); }
+.branch-opt input:checked + .opt-body { border-color: var(--green); background: var(--green-soft); color: var(--green-dark); }
+.branch-opt input:focus-visible + .opt-body { box-shadow: 0 0 0 3px rgba(0, 107, 59, .25); }
+
+.appt-error { margin-top: 20px; padding: 14px 16px; border: 1px solid #f0b8b8; border-radius: 14px; background: #fdecec; color: #9b1c1c; font-size: .94rem; }
+.appt-error small { display: inline-block; margin-top: 4px; opacity: .85; }
+.appt-consent { margin-top: 20px; font-size: .85rem; color: var(--muted); }
+.appt-submit, .appt-again { margin-top: 16px; padding: 15px 30px; border: 0; border-radius: 999px; background: var(--green); color: #fff; font: inherit; font-weight: 800; cursor: pointer; transition: background .2s; }
+.appt-submit:hover, .appt-again:hover { background: var(--green-dark); }
+.appt-submit:disabled { opacity: .65; cursor: default; }
+
+/* ---------- After sending ---------- */
+.appt-done { text-align: center; padding: 10px 0; }
+.done-icon { width: 64px; height: 64px; margin: 0 auto 16px; display: grid; place-content: center; border-radius: 50%; background: var(--green-soft); }
+.done-icon svg { width: 30px; height: 30px; fill: none; stroke: var(--green); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.appt-done p { max-width: 460px; margin: 10px auto 0; color: var(--muted); }
+.done-chips { margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.done-chips span { padding: 7px 14px; border-radius: 999px; background: var(--green-soft); color: var(--green-dark); font-size: .84rem; font-weight: 700; }
+
+/* ---------- Side cards ---------- */
+.appt-side { display: grid; gap: 18px; }
+.side-card h3 { font-size: 1.15rem; color: var(--green-dark); }
+.steps { margin-top: 16px; display: grid; gap: 16px; list-style: none; }
+.steps li { display: flex; gap: 14px; }
+.steps li > span { flex: none; width: 32px; height: 32px; display: grid; place-content: center; border-radius: 50%; background: var(--green); color: #fff; font-weight: 800; font-size: .9rem; }
+.steps strong { display: block; color: var(--green-dark); }
+.steps p { font-size: .92rem; color: var(--muted); }
+.side-card.emergency { background: #fdf0f0; box-shadow: none; border: 1px solid #f3c7c7; }
+.side-card.emergency h3 { color: #a82020; }
+.side-card.emergency p { margin-top: 6px; color: #6b3030; }
+
+/* ---------- Smaller screens ---------- */
+@media (max-width: 900px) { .appt-layout { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .appt-card, .side-card { padding: 22px 18px; }
+  .grid2 { grid-template-columns: 1fr; }
+  .appt-submit { width: 100%; }
+}
